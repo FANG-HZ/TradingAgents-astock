@@ -127,6 +127,7 @@ class _ReportPDF(FPDF):
 
         self._use_font("", 9)
         self.set_text_color(120, 120, 120)
+        self.set_x(self.l_margin)
         self.multi_cell(
             0, 5,
             "免责声明: 本报告由 AI 多 Agent 系统自动生成, 仅供学习研究与技术演示, "
@@ -203,6 +204,7 @@ class _ReportPDF(FPDF):
                     bullet = f"  {m.group(1)} "
                     body = m.group(2)
                 body = _strip_md_inline(body)
+                self.set_x(self.l_margin)
                 self.multi_cell(0, 5.5, bullet + body)
                 i += 1
                 continue
@@ -217,7 +219,9 @@ class _ReportPDF(FPDF):
                 self.set_text_color(60, 60, 60)
                 cells = [c.strip() for c in stripped.strip("|").split("|")]
                 row_text = "    ".join(_strip_md_inline(c) for c in cells)
-                self.multi_cell(0, 5, row_text)
+                if row_text.strip():
+                    self.set_x(self.l_margin)
+                    self.multi_cell(0, 5, row_text)
                 i += 1
                 continue
 
@@ -235,6 +239,7 @@ class _ReportPDF(FPDF):
                 self.set_text_color(40, 40, 40)
                 para = " ".join(para_lines)
                 para = _strip_md_inline(para)
+                self.set_x(self.l_margin)
                 self.multi_cell(0, 5.5, para)
                 self.ln(2)
                 continue

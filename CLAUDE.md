@@ -56,6 +56,30 @@ deepseek-v4-flash 等模型在 tool call 时可能返回中文股票名而非 6 
 ## Issue 归档
 所有 GitHub Issue 的详细记录在 `issues/` 文件夹中，包含问题描述、根因分析、修复方案和当前状态。
 
+## 本地环境启动
+
+### 首次安装（Python 3.11 via Homebrew）
+```bash
+brew install python@3.11
+python3.11 -m venv .venv
+source .venv/bin/activate
+pip install -e .
+```
+
+### 每次启动前
+```bash
+source .venv/bin/activate   # 激活虚拟环境（新开终端必须执行）
+tradingagents-web            # Web UI
+# 或
+tradingagents                # CLI
+```
+
+### .env 配置（项目根目录）
+```
+MINIMAX_API_KEY=sk-xxx   # 国内推荐
+# 或 DEEPSEEK_API_KEY / OPENAI_API_KEY / ANTHROPIC_API_KEY 等
+```
+
 ## 开发规范
 - 改动前先跑 `python -m pytest tests/ -v` 确保不破坏现有测试
 - `safe_ticker_component` 是安全边界，任何绕过路径校验的改动必须慎重评估

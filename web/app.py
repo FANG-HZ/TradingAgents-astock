@@ -40,12 +40,19 @@ st.markdown(
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap');
 
-    /* Hide Streamlit chrome for clean video recording */
-    #MainMenu, header[data-testid="stHeader"],
-    footer, div[data-testid="stDecoration"],
-    div[data-testid="stToolbar"] { display: none !important; }
-    /* Ensure sidebar collapse/expand control is always visible */
-    button[data-testid="collapsedControl"] { display: flex !important; }
+    /* Hide Streamlit chrome */
+    #MainMenu, footer, div[data-testid="stDecoration"],
+    div[data-testid="stToolbarActions"] { display: none !important; }
+    /* Keep header/toolbar but blend into background — stExpandSidebarButton lives inside stToolbar */
+    header[data-testid="stHeader"],
+    div[data-testid="stToolbar"] {
+        background: #0a0a0a !important;
+        border-bottom: none !important;
+    }
+    /* Sidebar expand button — make it visible on dark background */
+    button[data-testid="stExpandSidebarButton"] {
+        color: #ff5a1f !important;
+    }
 
     html, body, [class*="css"] {
         font-family: 'Inter', -apple-system, sans-serif;

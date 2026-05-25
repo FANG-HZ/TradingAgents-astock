@@ -121,7 +121,7 @@ def render_sidebar() -> None:
         key="input_date",
     )
 
-    with st.expander("⚙️ 模型配置", expanded=False):
+    with st.expander("⚙️ 模型配置", expanded=True):
         _render_llm_config()
 
     tracker = st.session_state.get("tracker")

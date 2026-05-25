@@ -145,9 +145,16 @@
 ### 1. 环境准备
 
 ```bash
-# Python >= 3.10
+# Python >= 3.10（macOS 系统自带 3.9，需额外安装）
+brew install python@3.11   # 已有 3.10+ 可跳过
+
 git clone https://github.com/simonlin1212/tradingagents-astock.git
 cd tradingagents-astock
+
+# 创建并激活虚拟环境（推荐，避免污染全局）
+python3.11 -m venv .venv
+source .venv/bin/activate   # 每次新开终端都需要执行这一行
+
 pip install -e .
 
 # 如需使用 Google Gemini 模型（可选）：
